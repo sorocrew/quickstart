@@ -7,7 +7,7 @@
 
 > **Local Soroban Standalone Docker Orchestrator & CLI Tooling** for SoroCrew Studio testing.
 
-This repository provides automated Docker Compose scripts to launch a local standalone Stellar & Soroban network container (`stellar/quickstart:testing`) with pre-configured Horizon REST and Soroban RPC endpoints on port 8000.
+This repository provides automated Docker Compose orchestration and a cross-platform CLI to launch, inspect, fund accounts on, and stop a local standalone Stellar & Soroban network container (`stellar/quickstart:testing`) with Horizon REST and Soroban RPC endpoints on port 8000.
 
 ---
 
@@ -16,22 +16,42 @@ This repository provides automated Docker Compose scripts to launch a local stan
 ### 1. Launch Local Docker Instance
 
 ```bash
+npx @sorocrew/quickstart start
+# or inside this repo:
 npm start
-# or
-bash scripts/start-local.sh
 ```
 
 ### 2. Check Node Health
 
 ```bash
-npx sorocrew status
+npx @sorocrew/quickstart status
 ```
 
 ### 3. Fund a Test Account via Friendbot
 
 ```bash
-npx sorocrew fund GAAAAAAAAAAA...
+npx @sorocrew/quickstart fund GDGJJBHLYA4FRD5LHKYUTGKDHG6PG666ZP4YKMGB54XEAVWA3NGJWC5D
 ```
+
+### 4. View Container Logs or Stop the Node
+
+```bash
+npx @sorocrew/quickstart logs --follow
+npx @sorocrew/quickstart stop
+```
+
+---
+
+## CLI Commands
+
+| Command | Description |
+| :--- | :--- |
+| `sorocrew start [--no-wait]` | Starts the local `stellar/quickstart:testing` container and waits for `/health`. |
+| `sorocrew stop` | Stops and removes the local standalone container. |
+| `sorocrew status` | Checks Docker availability and local node health on port `8000`. |
+| `sorocrew fund <publicKey>` | Validates the Stellar StrKey and funds it with 10,000 test XLM via local Friendbot. |
+| `sorocrew logs [-f\|--follow]` | Prints or streams logs from the standalone Docker container. |
+| `sorocrew --version` | Prints the installed CLI version. |
 
 ---
 
