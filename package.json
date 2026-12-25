@@ -1,6 +1,6 @@
 {
   "name": "@sorocrew/quickstart",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local Soroban standalone node container orchestrator & test contract seed scripts",
   "bin": {
     "sorocrew": "bin/sorocrew-cli.js"
