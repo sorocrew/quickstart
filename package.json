@@ -5,6 +5,12 @@
   "bin": {
     "sorocrew": "bin/sorocrew-cli.js"
   },
+  "files": [
+    "bin",
+    "scripts",
+    "docker-compose.yml",
+    "README.md"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sorocrew/quickstart.git"
@@ -14,10 +20,12 @@
     "url": "https://github.com/sorocrew/quickstart/issues"
   },
   "scripts": {
-    "start": "bash scripts/start-local.sh",
-    "stop": "docker compose down",
+    "start": "node bin/sorocrew-cli.js start",
+    "stop": "node bin/sorocrew-cli.js stop",
     "status": "node bin/sorocrew-cli.js status",
-    "lint": "node --check bin/sorocrew-cli.js"
+    "logs": "node bin/sorocrew-cli.js logs",
+    "lint": "node --check bin/sorocrew-cli.js",
+    "test": "node --test test/*.test.mjs"
   },
   "keywords": [
     "stellar",
