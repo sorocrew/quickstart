@@ -25,3 +25,6 @@ jobs:
 
       - name: Test CLI Execution
         run: node bin/sorocrew-cli.js status
+
+      - name: Run CLI Unit Tests
+        run: npm test
